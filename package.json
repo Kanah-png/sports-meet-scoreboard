@@ -1,0 +1,10 @@
+{
+  "name": "sports-meet-scoreboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/functions": "^7.0.0"
+  }
+}
