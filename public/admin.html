@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Score Entry — Nayan &amp; Aastitva</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='6' height='24' rx='3' fill='%23ef4444'/%3E%3Crect x='9.5' y='4' width='6' height='24' rx='3' fill='%233b82f6'/%3E%3Crect x='17' y='4' width='6' height='24' rx='3' fill='%2322c55e'/%3E%3Crect x='24.5' y='4' width='6' height='24' rx='3' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+  <!-- Optional Admin PIN Gate (activated automatically when ADMIN_PIN env var is configured on Netlify) -->
+  <div id="pinGateOverlay" class="pin-gate-overlay" role="dialog" aria-modal="true" aria-label="Admin Unlock" hidden>
+    <form id="pinForm" class="pin-card">
+      <div class="pin-badge">Admin Access</div>
+      <h1 class="pin-title">Enter Admin PIN</h1>
+      <p class="pin-subtitle">Nayan &amp; Aastitva &bull; School Sports Meet</p>
+      <input
+        id="pinInput"
+        class="pin-input"
+        type="password"
+        inputmode="numeric"
+        placeholder="PIN"
+        autocomplete="current-password"
+        required
+      />
+      <p id="pinErrorMsg" class="pin-error" hidden>Incorrect PIN. Please try again.</p>
+      <button id="pinSubmitBtn" class="pin-submit-btn" type="submit">Unlock Scoreboard</button>
+    </form>
+  </div>
+
+  <main class="app-shell admin-shell">
+    <!-- ADMIN HEADER -->
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="admin-badge">ADMIN</span>
+        <div>
+          <h1 class="admin-heading">Score Entry Control</h1>
+          <p class="admin-sub">Nayan &amp; Aastitva &bull; School Sports Meet</p>
+        </div>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <span id="adminSyncPill" class="sync-pill" data-state="live">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="adminSyncText">Synced</span>
+        </span>
+        <a class="util-btn util-link" href="/" target="_blank" rel="noopener">
+          Open Audience View &nearr;
+        </a>
+        <button id="themeToggleBtn" class="util-btn" type="button">Light Mode</button>
+        <button id="lockAdminBtn" class="util-btn" type="button" hidden>Lock</button>
+      </div>
+    </header>
+
+    <!-- OPTIONAL PIN TIP BANNER (Only shown when ADMIN_PIN is not configured yet) -->
+    <div id="pinTipBanner" class="pin-tip-banner" hidden>
+      <span>
+        Tip: To lock this Admin page with a passcode on Netlify, set an <strong>ADMIN_PIN</strong> environment variable and redeploy.
+      </span>
+      <button id="dismissPinTipBtn" class="pin-tip-close" type="button" aria-label="Dismiss tip">&times;</button>
+    </div>
+
+    <!-- MINI LIVE STANDINGS BAR -->
+    <section class="admin-standings-bar" aria-label="Current Standings Summary">
+      <div id="adminStandingsStrip" class="admin-standings-strip"></div>
+    </section>
+
+    <!-- 4 HOUSE TABS -->
+    <nav class="house-tabs" aria-label="Select House to Enter Scores">
+      <button type="button" class="house-tab tab-ruby" data-house="ruby" aria-pressed="true">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-name">Ruby</span>
+        <span class="tab-total" data-tab-total="ruby">0</span>
+      </button>
+      <button type="button" class="house-tab tab-sapphire" data-house="sapphire" aria-pressed="false">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-name">Sapphire</span>
+        <span class="tab-total" data-tab-total="sapphire">0</span>
+      </button>
+      <button type="button" class="house-tab tab-emerald" data-house="emerald" aria-pressed="false">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-name">Emerald</span>
+        <span class="tab-total" data-tab-total="emerald">0</span>
+      </button>
+      <button type="button" class="house-tab tab-topaz" data-house="topaz" aria-pressed="false">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-name">Topaz</span>
+        <span class="tab-total" data-tab-total="topaz">0</span>
+      </button>
+    </nav>
+
+    <!-- ACTIVE HOUSE 18-GAME ENTRY PANEL -->
+    <section id="houseDrawer" class="house-drawer admin-drawer" data-house="ruby" aria-label="Game Score Entry">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <span id="drawerSwatch" class="drawer-swatch" aria-hidden="true"></span>
+          <div>
+            <h2 id="drawerHouseName" class="drawer-house-name">Ruby</h2>
+            <p id="drawerMeta" class="drawer-meta">0 games scored &bull; Total: 0 pts</p>
+          </div>
+        </div>
+
+        <div class="drawer-actions">
+          <div class="drawer-search-wrap">
+            <input
+              id="gameFilterInput"
+              class="game-filter-input"
+              type="search"
+              placeholder="Find game..."
+              aria-label="Filter games"
+              autocomplete="off"
+            />
+          </div>
+          <button id="clearHouseBtn" class="drawer-btn drawer-btn-muted" type="button" disabled>
+            Clear House
+          </button>
+        </div>
+      </div>
+
+      <div id="gamesGrid" class="games-grid"></div>
+      <p id="emptyFilterMsg" class="empty-filter-msg" hidden>No matching games found.</p>
+    </section>
+
+    <!-- ADMIN BOTTOM CONTROLS -->
+    <footer class="utility-bar">
+      <div class="utility-left">
+        <span class="owner-pill">Admin Console</span>
+      </div>
+
+      <div class="utility-right">
+        <button id="remoteWinnerBtn" class="util-btn util-btn-winner" type="button" disabled>
+          Show Winner on Audience
+        </button>
+        <button id="resetBtn" class="util-btn util-btn-danger" type="button" disabled>
+          Reset All Scores
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Undo Toast -->
+  <div id="undoToast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span>Scores cleared.</span>
+    <button id="undoResetBtn" class="undo-btn" type="button">Undo</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
