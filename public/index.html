@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayan &amp; Aastitva — School Sports Meet Scoreboard</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='6' height='24' rx='3' fill='%23ef4444'/%3E%3Crect x='9.5' y='4' width='6' height='24' rx='3' fill='%233b82f6'/%3E%3Crect x='17' y='4' width='6' height='24' rx='3' fill='%2322c55e'/%3E%3Crect x='24.5' y='4' width='6' height='24' rx='3' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="audience">
+  <!-- Opening Intro Overlay: Nayan & Aastitva, followed by School Sports Meet -->
+  <div
+    id="introOverlay"
+    class="intro-overlay"
+    role="dialog"
+    aria-label="Welcome animation for Nayan and Aastitva — School Sports Meet"
+  >
+    <div class="intro-streaks" aria-hidden="true">
+      <span class="streak streak-ruby"></span>
+      <span class="streak streak-sapphire"></span>
+      <span class="streak streak-emerald"></span>
+      <span class="streak streak-topaz"></span>
+    </div>
+
+    <div class="intro-center">
+      <h1 class="intro-names" aria-label="Nayan and Aastitva">
+        <span class="intro-word intro-word-1">Nayan</span>
+        <span class="intro-amp" aria-hidden="true">&amp;</span>
+        <span class="intro-word intro-word-2">Aastitva</span>
+      </h1>
+
+      <div class="intro-bar" aria-hidden="true">
+        <span class="bar-seg seg-ruby"></span>
+        <span class="bar-seg seg-sapphire"></span>
+        <span class="bar-seg seg-emerald"></span>
+        <span class="bar-seg seg-topaz"></span>
+      </div>
+
+      <p class="intro-event-title">School Sports Meet</p>
+    </div>
+
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button">
+      Skip &rarr;
+    </button>
+  </div>
+
+  <!-- Lightweight Celebration Confetti Layer -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- TOP SECTION: All 4 Houses in One Horizontal Line (Audience Read-Only Display) -->
+    <section class="top-board-section" aria-label="Live House Standings">
+      <div id="houseBoard" class="house-board" data-scored="false">
+        <article class="house-card house-card-readonly house-ruby" data-house="ruby" data-rank="" data-leader="false">
+          <div class="card-rank" aria-hidden="true">
+            <span class="rank-crown" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 16L3 6l5.5 4.5L12 4l3.5 6.5L21 6l-2 10H5zm0 2h14v2H5v-2z" />
+              </svg>
+            </span>
+            <span class="rank-label"></span>
+          </div>
+          <h2 class="house-name">Ruby</h2>
+          <div class="card-score" aria-live="polite">
+            <span class="score-value"></span>
+          </div>
+        </article>
+
+        <article class="house-card house-card-readonly house-sapphire" data-house="sapphire" data-rank="" data-leader="false">
+          <div class="card-rank" aria-hidden="true">
+            <span class="rank-crown" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 16L3 6l5.5 4.5L12 4l3.5 6.5L21 6l-2 10H5zm0 2h14v2H5v-2z" />
+              </svg>
+            </span>
+            <span class="rank-label"></span>
+          </div>
+          <h2 class="house-name">Sapphire</h2>
+          <div class="card-score" aria-live="polite">
+            <span class="score-value"></span>
+          </div>
+        </article>
+
+        <article class="house-card house-card-readonly house-emerald" data-house="emerald" data-rank="" data-leader="false">
+          <div class="card-rank" aria-hidden="true">
+            <span class="rank-crown" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 16L3 6l5.5 4.5L12 4l3.5 6.5L21 6l-2 10H5zm0 2h14v2H5v-2z" />
+              </svg>
+            </span>
+            <span class="rank-label"></span>
+          </div>
+          <h2 class="house-name">Emerald</h2>
+          <div class="card-score" aria-live="polite">
+            <span class="score-value"></span>
+          </div>
+        </article>
+
+        <article class="house-card house-card-readonly house-topaz" data-house="topaz" data-rank="" data-leader="false">
+          <div class="card-rank" aria-hidden="true">
+            <span class="rank-crown" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 16L3 6l5.5 4.5L12 4l3.5 6.5L21 6l-2 10H5zm0 2h14v2H5v-2z" />
+              </svg>
+            </span>
+            <span class="rank-label"></span>
+          </div>
+          <h2 class="house-name">Topaz</h2>
+          <div class="card-score" aria-live="polite">
+            <span class="score-value"></span>
+          </div>
+        </article>
+      </div>
+
+      <p id="boardStatus" class="board-status" aria-live="polite">
+        Live Scoreboard &bull; Waiting for scores
+      </p>
+    </section>
+
+    <!-- UTILITY FOOTER -->
+    <footer class="utility-bar">
+      <div class="utility-left">
+        <span class="owner-pill">Nayan &amp; Aastitva</span>
+        <button id="replayIntroBtn" class="util-btn" type="button">
+          Replay Intro
+        </button>
+        <span id="liveSyncPill" class="sync-pill" data-state="live">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="liveSyncText">Live</span>
+        </span>
+      </div>
+
+      <div class="utility-right">
+        <button id="endEventBtn" class="util-btn util-btn-winner" type="button" disabled>
+          End &amp; Show Winner
+        </button>
+        <button id="themeToggleBtn" class="util-btn" type="button" aria-label="Switch light or dark theme">
+          Light Mode
+        </button>
+        <button id="fullscreenBtn" class="util-btn" type="button">
+          Fullscreen
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Final Winner Overlay -->
+  <div
+    id="winnerOverlay"
+    class="winner-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="School Sports Meet Final Winner"
+    hidden
+  >
+    <div class="winner-backdrop-glow" aria-hidden="true"></div>
+
+    <div class="winner-stage">
+      <p class="winner-kicker">School Sports Meet &bull; Nayan &amp; Aastitva</p>
+
+      <div id="winnerCardsWrap" class="winner-cards-wrap"></div>
+
+      <p id="winnerRunnerUps" class="winner-runner-ups"></p>
+
+      <div class="winner-actions">
+        <button id="replayWinnerBtn" class="winner-action-btn" type="button">
+          Replay Celebration
+        </button>
+        <button id="closeWinnerBtn" class="winner-action-btn winner-action-primary" type="button">
+          Back to Scoreboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
